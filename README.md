@@ -36,11 +36,16 @@ Install dependencies.
 go get github.com/webview/webview_go
 ```
 
-Build the example. On Windows, add `-ldflags="-H windowsgui"` to the command line.
+Build the example:
 
 ```sh
 go build
 ```
+
+On Windows, add `-ldflags="-H windowsgui"` to the command.  
+On Linux, the default build uses `GTK 3` and `WebKit2GTK 4.0`. Add a tag if you are using a different version of the libraries:
+* `--tags gtk3_webkit2gtk_4_1` for `GTK 3` and `WebKit2GTK 4.1`
+* `--tags gtk4_webkitgtk_6_0` for `GTK 4` and `WebKitGTK 6.0`
 
 ### Notes
 
