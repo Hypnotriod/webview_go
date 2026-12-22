@@ -1,5 +1,5 @@
 //go:build !gtk3_webkit2gtk_4_1 && !gtk4_webkitgtk_6_0
-// +build !gtk3_webkit2gtk_4_1 && !gtk4_webkitgtk_6_0
+// +build !gtk3_webkit2gtk_4_1,!gtk4_webkitgtk_6_0
 
 package webview
 
