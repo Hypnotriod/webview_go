@@ -12,6 +12,7 @@ package webview
 
 #cgo windows CXXFLAGS: -DWEBVIEW_EDGE -std=c++14 -I${SRCDIR}/libs/mswebview2/include
 #cgo windows LDFLAGS: -static -ladvapi32 -lole32 -lshell32 -lshlwapi -luser32 -lversion
+#cgo linux openbsd freebsd netbsd pkg-config: gtk+-3.0 webkit2gtk-4.1
 
 #include "webview.h"
 
@@ -100,6 +101,9 @@ type WebView interface {
 	// Example: w.SetHtml(w, "<h1>Hello</h1>");
 	SetHtml(html string)
 
+	// SetGtkStyle sets the style for GTK window.
+	SetGtkStyle(style string)
+
 	// Init injects JavaScript code at the initialization of the new page. Every
 	// time the webview will open a the new page - this initialization code will
 	// be executed. It is guaranteed that code is executed before window.onload.
@@ -184,6 +188,12 @@ func (w *webview) SetHtml(html string) {
 	s := C.CString(html)
 	defer C.free(unsafe.Pointer(s))
 	C.webview_set_html(w.w, s)
+}
+
+func (w *webview) SetGtkStyle(style string) {
+	s := C.CString(style)
+	defer C.free(unsafe.Pointer(s))
+	C.webview_set_gtk_style(w.w, s)
 }
 
 func (w *webview) SetTitle(title string) {

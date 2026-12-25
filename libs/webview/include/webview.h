@@ -294,6 +294,14 @@ WEBVIEW_API void webview_navigate(webview_t w, const char *url);
 WEBVIEW_API void webview_set_html(webview_t w, const char *html);
 
 /**
+ * GTK3 only. Sets the style for gtk window.
+ *
+ * @param w The webview instance.
+ * @param style CSS content.
+ */
+WEBVIEW_API void webview_set_gtk_style(webview_t w, const char *style);
+
+/**
  * Injects JavaScript code to be executed immediately upon loading a page.
  * The code will be executed before @c window.onload.
  *
@@ -1001,6 +1009,7 @@ if (status === 0) {\
   void terminate() { terminate_impl(); }
   void dispatch(std::function<void()> f) { dispatch_impl(f); }
   void set_title(const std::string &title) { set_title_impl(title); }
+  void set_gtk_style(const std::string &style) { set_gtk_style_impl(style); }
 
   void set_size(int width, int height, webview_hint_t hints) {
     set_size_impl(width, height, hints);
@@ -1019,6 +1028,7 @@ protected:
   virtual void terminate_impl() = 0;
   virtual void dispatch_impl(std::function<void()> f) = 0;
   virtual void set_title_impl(const std::string &title) = 0;
+  virtual void set_gtk_style_impl(const std::string &style) = 0;
   virtual void set_size_impl(int width, int height, webview_hint_t hints) = 0;
   virtual void set_html_impl(const std::string &html) = 0;
   virtual void init_impl(const std::string &js) = 0;
@@ -1333,6 +1343,22 @@ public:
 
   void set_title_impl(const std::string &title) override {
     gtk_window_set_title(GTK_WINDOW(m_window), title.c_str());
+  }
+
+  void set_gtk_style_impl(const std::string &style) override {
+    GtkCssProvider *css_provider = gtk_css_provider_new();
+    GError *error = nullptr;
+    if (!gtk_css_provider_load_from_data(css_provider, style.c_str(), 
+                          static_cast<gssize>(style.size()), &error)) {
+      g_warning("Failed to load GTK CSS style: %s", error->message);
+      g_error_free(error);
+      g_object_unref(css_provider);
+      return;
+    }
+    gtk_style_context_add_provider(
+      gtk_widget_get_style_context(m_window), GTK_STYLE_PROVIDER(css_provider),
+      GTK_STYLE_PROVIDER_PRIORITY_USER);
+    g_object_unref(css_provider);
   }
 
   void set_size_impl(int width, int height, webview_hint_t hints) override {
@@ -3558,6 +3584,10 @@ WEBVIEW_API void webview_navigate(webview_t w, const char *url) {
 
 WEBVIEW_API void webview_set_html(webview_t w, const char *html) {
   static_cast<webview::webview *>(w)->set_html(html);
+}
+
+WEBVIEW_API void webview_set_gtk_style(webview_t w, const char *style) {
+  static_cast<webview::webview *>(w)->set_gtk_style(style);
 }
 
 WEBVIEW_API void webview_init(webview_t w, const char *js) {
