@@ -101,7 +101,7 @@ type WebView interface {
 	// Example: w.SetHtml(w, "<h1>Hello</h1>");
 	SetHtml(html string)
 
-	// SetGtkStyle sets the style for GTK window.
+	// SetGtkStyle sets the style for GTK window. GTK only.
 	SetGtkStyle(style string)
 
 	// Init injects JavaScript code at the initialization of the new page. Every

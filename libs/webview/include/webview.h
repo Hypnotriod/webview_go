@@ -294,7 +294,7 @@ WEBVIEW_API void webview_navigate(webview_t w, const char *url);
 WEBVIEW_API void webview_set_html(webview_t w, const char *html);
 
 /**
- * GTK3 only. Sets the style for gtk window.
+ * GTK only. Sets the style for gtk window.
  *
  * @param w The webview instance.
  * @param style CSS content.
@@ -1355,8 +1355,8 @@ public:
       g_object_unref(css_provider);
       return;
     }
-    gtk_style_context_add_provider(
-      gtk_widget_get_style_context(m_window), GTK_STYLE_PROVIDER(css_provider),
+    gtk_style_context_add_provider_for_screen(
+      gtk_window_get_screen(GTK_WINDOW(m_window)), GTK_STYLE_PROVIDER(css_provider),
       GTK_STYLE_PROVIDER_PRIORITY_USER);
     g_object_unref(css_provider);
   }
