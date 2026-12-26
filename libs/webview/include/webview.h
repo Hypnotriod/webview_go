@@ -1681,6 +1681,9 @@ public:
                                             "stringWithUTF8String:"_sel,
                                             title.c_str()));
   }
+  void set_gtk_style_impl(const std::string &style) override {
+    // No implementation
+  }
   void set_size_impl(int width, int height, webview_hint_t hints) override {
     objc::autoreleasepool arp;
 
@@ -3287,6 +3290,10 @@ public:
 
   void set_title_impl(const std::string &title) override {
     SetWindowTextW(m_window, widen_string(title).c_str());
+  }
+
+  void set_gtk_style_impl(const std::string &style) override {
+    // No implementation
   }
 
   void set_size_impl(int width, int height, webview_hint_t hints) override {
